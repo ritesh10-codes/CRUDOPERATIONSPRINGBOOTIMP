@@ -1,0 +1,45 @@
+
+
+client -> http request-> tomcat--Map to the servlet->Dispatcher Servlet
+  JSON Request <-     |------|             1.It creates HttpServletRequest<-|
+                     webserver
+                     |               and HttpServletResponse objects
+                     |              2. It then handle request to handleMapping
+                     |              (like @GetMapping("/")
+                     |            3.The controller method is invoked
+              JSON<-HttpMessage Convertor<-|   1.Validation <-| Controller <-|
+              Seriliazation
+                                     2.Authentication
+                                     3. Business Logic
+                                     4. DB query
+
+
+
+    Three Layer Architecture
+                                 DTO           Entity
+    Client request-> Presentation ---->Service------> Persistent Layer-->DB
+                        Layer           Layer
+                 <------          <------   <--------
+                     JSON          DTO        Entity
+
+    -> tomcat server is embedded
+
+how web server works in Spring boot
+Browser/postman->Embedded tomcat-> Dispatcher Servlet-> HandlerMapping(Which Controller)->
+HandlerAdapter->call controller method-> Controller method returns POJO/DTO->
+HttpMessage Convertor(eg, jackson->JSON)->DispatcherServlet writes to httpServletResponse
+
+
+Database dependency
+1) postgres/Mysql runtime
+2)data-jpa
+in pom file
+
+
+Spring data JPA(Jakarta Persistent API)->Top abstraction layer over JPA which reduce boilerplate code required to DAO(Data Access Object)
+   |
+   JPA(is a specification that facilitates  Object Reltional Mapping in JPA
+   |
+   Hibernate-> Hibernate is implementation of JPA,and it generate SQL queries
+   |
+   JDBC->Sql queries are executed by JDBC which connect to database
